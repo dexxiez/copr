@@ -6,7 +6,7 @@
 %global debug_package %{nil}
 
 Name:           vectorcraft
-Version:        0.25.1
+Version:        0.25.2
 Release:        1%{?dist}
 Summary:        Open-source native vector illustration app
 
@@ -98,6 +98,9 @@ target/release/%{name}-cli --version
 %{_datadir}/icons/hicolor/*/apps/%{app_id}.*
 
 %changelog
+* Thu Dec 03 2026 Dexxiez <toby@boulton.net.au> - 0.25.2-1
+- Update to 0.25.2
+
 * Tue Dec 01 2026 Dexxiez <toby@boulton.net.au> - 0.25.1-1
 - Update to 0.25.1
 
