@@ -1,0 +1,9 @@
+name: freecad
+upstream: FreeCAD/FreeCAD
+auto: true
+# Releases are tagged bare ("26.3"); weeklies are "weekly-YYYY.MM.DD" and
+# marked prerelease. The pin keeps a weekly out even if one is ever published
+# as a full release, since vkey would rank its text chunk above any number.
+tag_prefix: ""
+skip_prerelease: true
+pin: "[0-9]*"
