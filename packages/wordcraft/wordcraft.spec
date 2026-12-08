@@ -6,7 +6,7 @@
 %global debug_package %{nil}
 
 Name:           wordcraft
-Version:        0.20.1
+Version:        0.20.2
 Release:        1%{?dist}
 Summary:        Open-source native word processor
 
@@ -94,6 +94,9 @@ target/release/%{name}-cli --version
 %{_datadir}/icons/hicolor/*/apps/%{app_id}.*
 
 %changelog
+* Tue Dec 08 2026 Dexxiez <toby@boulton.net.au> - 0.20.2-1
+- Update to 0.20.2
+
 * Fri Dec 04 2026 Dexxiez <toby@boulton.net.au> - 0.20.1-1
 - Update to 0.20.1
 
