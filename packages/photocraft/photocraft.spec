@@ -6,7 +6,7 @@
 %global debug_package %{nil}
 
 Name:           photocraft
-Version:        0.24.3
+Version:        0.24.4
 Release:        1%{?dist}
 Summary:        Open-source native image editor with layered PSD support
 
@@ -96,6 +96,9 @@ target/release/%{name}-cli --version
 %{_datadir}/icons/hicolor/*/apps/%{app_id}.*
 
 %changelog
+* Wed Dec 09 2026 Dexxiez <toby@boulton.net.au> - 0.24.4-1
+- Update to 0.24.4
+
 * Tue Dec 08 2026 Dexxiez <toby@boulton.net.au> - 0.24.3-1
 - Update to 0.24.3
 
