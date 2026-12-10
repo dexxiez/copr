@@ -7,7 +7,7 @@
 
 Name:           neovim
 Version:        0.13.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Vim-fork focused on extensibility and usability
 
 License:        Apache-2.0 AND Vim
@@ -77,7 +77,7 @@ cmake --build build
 %install
 DESTDIR=%{buildroot} cmake --install build
 
-desktop-file-validate %{buildroot}%{_datadir}/applications/nvim.desktop
+desktop-file-validate %{buildroot}%{_datadir}/applications/org.neovim.nvim.desktop
 
 %find_lang nvim
 
@@ -93,12 +93,15 @@ VIMRUNTIME=%{buildroot}%{_datadir}/nvim/runtime \
 %doc README.md
 %{_bindir}/nvim
 %{_datadir}/nvim/
-%{_datadir}/applications/nvim.desktop
+%{_datadir}/applications/org.neovim.nvim.desktop
 %{_datadir}/icons/hicolor/*/apps/nvim.png
 %{_mandir}/man1/nvim.1*
 %{_libdir}/nvim/
 
 %changelog
+* Thu Dec 10 2026 Dexxiez <toby@boulton.net.au> - 0.13.0-2
+- Desktop file was renamed upstream to org.neovim.nvim.desktop
+
 * Thu Dec 10 2026 Dexxiez <toby@boulton.net.au> - 0.13.0-1
 - Update to 0.13.0
 

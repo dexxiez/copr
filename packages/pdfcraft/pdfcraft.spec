@@ -7,7 +7,7 @@
 
 Name:           pdfcraft
 Version:        0.23.2
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Open-source native PDF workbench
 
 License:        MIT OR Apache-2.0
@@ -64,7 +64,12 @@ needs the pdfcraft-ocr-models package.
 export CARGO_HOME="%{_builddir}/.cargo"
 # Only set if the macro exists, so an older buildroot doesn't end up with a
 # literal "%%{build_rustflags}" in RUSTFLAGS.
-%{?build_rustflags:export RUSTFLAGS="%{build_rustflags}"}
+#
+# Fedora's flags force -Cdebuginfo=2 and -Ccodegen-units=1 on every crate.
+# The debuginfo is thrown away (debug_package is off) and single-unit codegen
+# serialises each crate. Together they pushed COPR builds from ~1h to past the
+# 5h timeout on slower builders. Later -C flags win, so override both.
+%{?build_rustflags:export RUSTFLAGS="%{build_rustflags} -Cdebuginfo=0 -Ccodegen-units=16"}
 cargo build --release --locked --package pdfcraft --package pdfcraft-cli
 
 %install
@@ -100,6 +105,9 @@ target/release/%{name}-cli --version
 %{_datadir}/icons/hicolor/*/apps/%{app_id}.*
 
 %changelog
+* Thu Dec 10 2026 Dexxiez <toby@boulton.net.au> - 0.23.2-2
+- Override Fedora's debuginfo/codegen-units RUSTFLAGS to stay under COPR's build timeout
+
 * Wed Dec 02 2026 Dexxiez <toby@boulton.net.au> - 0.23.2-1
 - Update to 0.23.2
 
