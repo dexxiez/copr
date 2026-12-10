@@ -6,7 +6,7 @@
 %global debug_package %{nil}
 
 Name:           neovim
-Version:        0.12.7
+Version:        0.13.0
 Release:        1%{?dist}
 Summary:        Vim-fork focused on extensibility and usability
 
@@ -99,6 +99,9 @@ VIMRUNTIME=%{buildroot}%{_datadir}/nvim/runtime \
 %{_libdir}/nvim/
 
 %changelog
+* Thu Dec 10 2026 Dexxiez <toby@boulton.net.au> - 0.13.0-1
+- Update to 0.13.0
+
 * Wed Dec 02 2026 Dexxiez <toby@boulton.net.au> - 0.12.7-1
 - Update to 0.12.7
 
