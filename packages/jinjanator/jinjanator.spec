@@ -1,5 +1,5 @@
 Name:           jinjanator
-Version:        26.4.0
+Version:        26.4.1
 Release:        1%{?dist}
 Summary:        Command-line interface to Jinja2 for templating in shell scripts
 
@@ -43,6 +43,9 @@ plugins via jinjanator-plugins.
 %{_bindir}/jinjanate
 
 %changelog
+* Sun Dec 13 2026 Dexxiez <toby@boulton.net.au> - 26.4.1-1
+- Update to 26.4.1
+
 * Sat Dec 12 2026 Dexxiez <toby@boulton.net.au> - 26.4.0-1
 - Update to 26.4.0
 
