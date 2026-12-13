@@ -17,7 +17,7 @@ Name:           freecad
 # would always win over this repo's 0:26.x on upgrade.
 Epoch:          1
 Version:        26.3
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        General purpose parametric 3D CAD modeler
 
 # FreeCAD itself is LGPL; the bundled third-party pieces add the rest.
@@ -214,5 +214,8 @@ LD_LIBRARY_PATH=%{buildroot}%{_libdir}/%{name}/lib \
 %{python3_sitelib}/freecad/
 
 %changelog
+* Mon Dec 14 2026 Dexxiez <toby@boulton.net.au> - 26.3-2
+- Rebuild for PySide6/Shiboken6 6.12
+
 * Sat Dec 05 2026 Dexxiez <toby@boulton.net.au> - 26.3-1
 - Initial package, tracking upstream releases with bundled Coin3D and pivy
