@@ -53,6 +53,7 @@ Push to `main`; only packages whose files changed under `packages/` get rebuilt 
 - `upstream` — `owner/repo`; releases are read via the forge's API.
 - `forge` — `github` (default) or `codeberg`. Picks the release API for `upstream`; `GITHUB_TOKEN` is only sent to GitHub. Example: `packages/river/`.
 - `git` / `branch` — track a branch head instead of releases (any git host, via `git ls-remote`; `branch` defaults to `main`). Replaces `upstream`; `tag_prefix`/`skip_prerelease`/`pin` are ignored. Spec needs `%global commit <sha>` and `Version: <base>^<YYYYMMDD>git<shortsha>`; the checker rewrites both, leaving `<base>` alone. Example: `packages/blahaj/`.
+- `git` + `tags: true` — read versions from that repo's tags, for upstreams without forge releases. `tag_prefix`/`pin` apply as for releases (`skip_prerelease` doesn't; use `pin`). Example: `packages/blender-lts/`.
 - `auto` — `true`: `check_updates.py` bumps `Version:`/`Release:`/`%changelog` in the spec automatically and commits. `false`: only opens/reuses a GitHub issue titled `<name>: upstream released <version>`.
 - `tag_prefix` — stripped from release tags before comparing (default `"v"`).
 - `skip_prerelease` — default `true`.

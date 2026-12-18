@@ -1,0 +1,39 @@
+Subject: [PATCH] Fix: Cycles build with HIPRT 3 logging API
+
+HIPRT 3.0 changed hiprtSetLogLevel from a global logging setting to a
+per-context setting. Calling the old one-argument API fails to compile
+against HIPRT 3 headers.
+
+Pass the existing HIPRT context for HIPRT 3 and newer, while retaining
+the one-argument call for HIPRT 2.x used by Blender's dependency bundle.
+Compute the log level once to keep the existing trace logging behavior
+identical in both cases. The context has already been created and checked
+successfully at this point.
+
+This addresses the logging API mismatch only; it does not claim complete
+HIPRT 3 compatibility or update Blender's bundled HIPRT version.
+
+---
+--- a/intern/cycles/device/hiprt/device_impl.cpp
++++ b/intern/cycles/device/hiprt/device_impl.cpp
+@@ -144,12 +144,14 @@
+     return;
+   }
+ 
+-  if (LOG_IS_ON(LOG_LEVEL_TRACE)) {
+-    hiprtSetLogLevel(hiprtLogLevelInfo | hiprtLogLevelWarn | hiprtLogLevelError);
+-  }
+-  else {
+-    hiprtSetLogLevel(hiprtLogLevelNone);
+-  }
++  const hiprtLogLevel log_level = LOG_IS_ON(LOG_LEVEL_TRACE) ?
++                                     hiprtLogLevelInfo | hiprtLogLevelWarn | hiprtLogLevelError :
++                                     hiprtLogLevelNone;
++#  if HIPRT_MAJOR_VERSION >= 3
++  hiprtSetLogLevel(hiprt_context, log_level);
++#  else
++  hiprtSetLogLevel(log_level);
++#  endif
+ }
+ 
+ HIPRTDevice::~HIPRTDevice()

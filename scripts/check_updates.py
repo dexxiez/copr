@@ -11,6 +11,9 @@ Packages with `git` + `branch` in package.yaml track the branch head instead
 of releases. Their spec carries `%global commit <sha>` and a snapshot
 `Version: <base>^<YYYYMMDD>git<shortsha>`; a new head rewrites both.
 
+Packages with `git` + `tags: true` treat that repo's tags as releases, for
+upstreams that tag versions without publishing forge releases.
+
 Outputs JSON to stdout:
   {"bumped": [{"name":..., "old":..., "new":...}],
    "notices": [{"name":..., "old":..., "new":...}]}
@@ -116,6 +119,19 @@ def bump(text: str, new: str) -> str:
     return re.sub(r"^%changelog\s*\n", f"%changelog\n{entry}\n", text, count=1, flags=re.M)
 
 
+def git_tags(url: str) -> list[str]:
+    """Return all tag names of a git repo, via `git ls-remote`."""
+    try:
+        out = subprocess.run(
+            ["git", "ls-remote", "--tags", "--refs", url],
+            capture_output=True, text=True, check=True, timeout=60,
+        ).stdout
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as e:
+        print(f"  ! git ls-remote failed for {url}: {e}", file=sys.stderr)
+        return []
+    return [line.split("refs/tags/", 1)[1] for line in out.splitlines()]
+
+
 def branch_head(url: str, branch: str) -> str | None:
     """Return the commit SHA at the tip of `branch`, via `git ls-remote`."""
     try:
@@ -159,11 +175,14 @@ def set_commit(text: str, commit: str) -> str:
 def check_releases(meta: dict, current: str) -> str | None:
     """Return the newest eligible release version if newer than `current`."""
     name = meta["name"]
-    tags = release_tags(
-        meta["upstream"],
-        meta.get("forge", "github"),
-        meta.get("skip_prerelease", True),
-    )
+    if meta.get("tags"):
+        tags = git_tags(meta["git"])
+    else:
+        tags = release_tags(
+            meta["upstream"],
+            meta.get("forge", "github"),
+            meta.get("skip_prerelease", True),
+        )
     if not tags:
         return None
 
@@ -216,7 +235,7 @@ def main() -> int:
         if not current:
             continue
 
-        if meta.get("git"):
+        if meta.get("git") and not meta.get("tags"):
             found = check_branch(meta, text, current)
         else:
             version = check_releases(meta, current)

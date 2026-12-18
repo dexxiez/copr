@@ -1,0 +1,7 @@
+--- a/source/blender/gpu/vulkan/vk_shader_compiler.cc
++++ b/source/blender/gpu/vulkan/vk_shader_compiler.cc
+@@ -207,3 +207,3 @@
+   shaderc::CompileOptions options;
+-  bool do_optimize = true;
++  bool do_optimize = false;
+   options.SetTargetEnvironment(shaderc_target_env_vulkan, shaderc_env_version_vulkan_1_2);

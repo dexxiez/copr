@@ -1,0 +1,9 @@
+name: blender-lts
+# Blender's GitHub mirror carries tags but no releases, so read the tags
+# straight from upstream's own forge.
+git: https://projects.blender.org/blender/blender.git
+tags: true
+auto: true
+# 5.2 is the LTS series. Moving to the next LTS is a manual job: change this,
+# %blender_api in the spec, and recheck the patches.
+pin: "5.2.*"
