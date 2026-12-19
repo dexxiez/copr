@@ -1,0 +1,26 @@
+From af82c3ca2d0f94978bc8b4178c623fbed9767068 Mon Sep 17 00:00:00 2001
+From: Campbell Barton <campbell@blender.org>
+Date: Thu, 5 Nov 2026 10:00:33 +1100
+Subject: [PATCH] Build: resolve failure with OneTBB
+
+OneTBB requires const arguments for the comparison function.
+---
+ source/blender/modifiers/intern/MOD_grease_pencil_build.cc | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/source/blender/modifiers/intern/MOD_grease_pencil_build.cc b/source/blender/modifiers/intern/MOD_grease_pencil_build.cc
+index e2fd9c1ae39b..28ef3a1a92b1 100644
+--- a/source/blender/modifiers/intern/MOD_grease_pencil_build.cc
++++ b/source/blender/modifiers/intern/MOD_grease_pencil_build.cc
+@@ -491,8 +491,9 @@ static bke::CurvesGeometry reorder_strokes(const bke::CurvesGeometry &curves,
+     distances[stroke].selected = select[stroke];
+   }
+ 
+-  parallel_sort(
+-      distances.begin(), distances.end(), [](Pair &a, Pair &b) { return a.value < b.value; });
++  parallel_sort(distances.begin(), distances.end(), [](const Pair &a, const Pair &b) {
++    return a.value < b.value;
++  });
+ 
+   Array<int> new_order(curves.curves_num());
+   for (const int i : curves.curves_range()) {

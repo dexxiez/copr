@@ -9,7 +9,7 @@
 
 Name:           blender-lts
 Version:        5.2.6
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        3D modeling, animation, rendering and post-production (LTS series)
 
 # Blender is GPL-2.0-or-later (GPL-3.0-or-later as a whole); Cycles is
@@ -28,6 +28,9 @@ Patch0:         blender-ffmpeg9.patch
 Patch1:         blender-hiprt-log-level-upstream.patch
 # Work around a SPIRV-Tools optimizer crash at startup (rhbz#2560332).
 Patch2:         blender-vulkan-disable-shaderc-optimization.patch
+# oneTBB 2023 (F45) needs const sort comparators, from upstream main:
+# https://github.com/blender/blender/commit/af82c3ca2d0f94978bc8b4178c623fbed9767068
+Patch3:         blender-onetbb-const-comparator.patch
 
 # HIP kernels, OSL, OIDN and path guiding are x86_64-only in Fedora.
 ExclusiveArch:  x86_64
@@ -291,5 +294,8 @@ EOF
 %{_mandir}/man1/%{name}.1*
 
 %changelog
+* Sat Dec 19 2026 Dexxiez <toby@boulton.net.au> - 5.2.6-2
+- Fix build with oneTBB 2023 (F45)
+
 * Sat Dec 19 2026 Dexxiez <toby@boulton.net.au> - 5.2.6-1
 - Initial package, tracking the 5.2 LTS series alongside Fedora's blender
