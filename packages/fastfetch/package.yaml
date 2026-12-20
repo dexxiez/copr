@@ -1,0 +1,6 @@
+name: fastfetch
+upstream: fastfetch-cli/fastfetch
+auto: true
+skip_prerelease: true
+# upstream tags carry no "v" prefix
+tag_prefix: ""
