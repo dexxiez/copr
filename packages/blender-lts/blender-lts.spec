@@ -9,7 +9,7 @@
 
 Name:           blender-lts
 Version:        5.2.6
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        3D modeling, animation, rendering and post-production (LTS series)
 
 # Blender is GPL-2.0-or-later (GPL-3.0-or-later as a whole); Cycles is
@@ -17,6 +17,9 @@ Summary:        3D modeling, animation, rendering and post-production (LTS serie
 License:        GPL-3.0-or-later AND GPL-2.0-or-later AND Apache-2.0 AND BSD-3-Clause AND Zlib
 URL:            https://www.blender.org
 Source0:        https://download.blender.org/source/blender-%{version}.tar.xz
+# Upstream's own build of the same release, used only for its prebuilt Cycles
+# CUDA kernels. Compiling those needs NVIDIA's nvcc, which COPR doesn't have.
+Source1:        https://download.blender.org/release/Blender%{blender_api}/blender-%{version}-linux-x64.tar.xz
 
 # The build setup and patches are derived from Fedora's own blender package:
 # https://src.fedoraproject.org/rpms/blender (f44 branch, which is on 5.2)
@@ -197,9 +200,9 @@ export HIP_CLANG_PATH=$(hipconfig -l)
 # STRICT_BUILD_OPTIONS fails the build on a missing library instead of quietly
 # dropping the feature.
 #
-# CUDA needs nothing at build time: the driver is dlopen'd, and with no
-# prebuilt kernels Cycles compiles them on first use if the CUDA toolkit is
-# installed. OptiX needs NVIDIA's SDK to build, so it stays off.
+# CUDA needs nothing at build time: the driver is dlopen'd, and the kernels are
+# upstream's prebuilt ones, added in %%install. OptiX stays off: even with
+# prebuilt kernels, its host code needs NVIDIA's proprietary SDK headers.
 #
 # System gflags clashes with the copy Ceres imports, hence the bundled one.
 %cmake -G Ninja \
@@ -241,6 +244,14 @@ export HIP_CLANG_PATH=$(hipconfig -l)
 
 %install
 %cmake_install
+
+# Prebuilt CUDA kernels. They must come from the same Blender version as the
+# source, since Cycles shares struct layouts with them. Without these, Cycles
+# tries to run nvcc at render time, which fails on GCC newer than CUDA supports.
+tar -xf %{SOURCE1} -C %{buildroot}%{prefix}/share/blender \
+    --strip-components=1 --no-same-owner --wildcards \
+    '*/addons_core/cycles/lib/kernel_sm_*.cubin.zst' \
+    '*/addons_core/cycles/lib/kernel_compute_*.ptx.zst'
 
 mkdir -p %{buildroot}%{_bindir}
 ln -s ../%{_lib}/%{name}/bin/blender %{buildroot}%{_bindir}/%{name}
@@ -294,6 +305,10 @@ EOF
 %{_mandir}/man1/%{name}.1*
 
 %changelog
+* Sun Dec 20 2026 Dexxiez <toby@boulton.net.au> - 5.2.6-3
+- Ship upstream's prebuilt CUDA kernels, so NVIDIA GPU rendering works without
+  the CUDA toolkit
+
 * Sat Dec 19 2026 Dexxiez <toby@boulton.net.au> - 5.2.6-2
 - Fix build with oneTBB 2023 (F45)
 
