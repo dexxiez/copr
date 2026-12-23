@@ -6,8 +6,8 @@
 %global debug_package %{nil}
 
 Name:           wordcraft
-Version:        0.21.0
-Release:        2%{?dist}
+Version:        0.22.0
+Release:        1%{?dist}
 Summary:        Open-source native word processor
 
 License:        MIT OR Apache-2.0
@@ -101,6 +101,9 @@ target/release/%{name}-cli --version
 %{_datadir}/icons/hicolor/*/apps/%{app_id}.*
 
 %changelog
+* Wed Dec 23 2026 Dexxiez <toby@boulton.net.au> - 0.22.0-1
+- Update to 0.22.0
+
 * Thu Dec 10 2026 Dexxiez <toby@boulton.net.au> - 0.21.0-2
 - Add gcc-c++ BuildRequires for harfbuzz-subset-sys
 - Override Fedora's debuginfo/codegen-units RUSTFLAGS to stay under COPR's build timeout
